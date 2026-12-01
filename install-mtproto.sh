@@ -199,7 +199,7 @@ show_saved_node_info() {
     -v reset="$RESET" \
     '
       /^===== .* =====$/ { print bold blue $0 reset; next }
-      /^(公网 IP|端口|Secret|协议|传输|模式|配置文件|节点信息文件|查看节点信息|查看服务状态|查看监听端口)：/ { print cyan $0 reset; next }
+      /^(公网 IP|端口|客户端 Secret|服务端 Secret|协议|传输|模式|配置文件|节点信息文件|查看节点信息|查看服务状态|查看监听端口)：/ { print cyan $0 reset; next }
       /^(tg:\/\/proxy|https:\/\/t\.me\/proxy)/ { print yellow $0 reset; next }
       /^\/.*$/ { print green $0 reset; next }
       { print }
