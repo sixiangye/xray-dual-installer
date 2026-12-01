@@ -265,7 +265,7 @@ install_hysteria_binary() {
     return 1
   fi
 
-  EXPECTED_SHA256="$(awk -v name="build/$HY2_ASSET" '$2 == name {print $1; exit}' "$HY2_HASHES" | tr 'A-F' 'a-f')"
+  EXPECTED_SHA256="$(awk -v name="$HY2_ASSET" '$2 == name || $2 == "build/" name || $2 ~ ("(^|/)" name "$") {print $1; exit}' "$HY2_HASHES" | tr 'A-F' 'a-f')"
   ACTUAL_SHA256="$(file_sha256 "$HY2_DOWNLOAD" | tr 'A-F' 'a-f')"
   if ! printf '%s\n' "$EXPECTED_SHA256" | grep -Eq '^[0-9a-f]{64}$' ||
      [ "$EXPECTED_SHA256" != "$ACTUAL_SHA256" ]; then
