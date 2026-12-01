@@ -590,7 +590,14 @@ CONFIG
 
   chmod 600 "$NEW_CONFIG"
   jq empty "$NEW_CONFIG"
-  "$BINARY_FILE" check -c "$NEW_CONFIG"
+  if ! "$BINARY_FILE" check -c "$NEW_CONFIG"; then
+    if [ "$CERT_MODE" = "acme" ]; then
+      error "ACME 证书配置未通过 sing-box 校验"
+      error "如果是新版 sing-box，ACME 需要写在顶层 certificate_providers，再由 tls.certificate_provider 引用 tag"
+      error "也可以改用「使用已有证书」模式（如 certbot 已签发的证书）后重新运行"
+    fi
+    return 1
+  fi
 }
 
 stop_existing_service() {
