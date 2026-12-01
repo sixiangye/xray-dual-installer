@@ -25,18 +25,29 @@
 > [!IMPORTANT]
 > `MTProto` 是 Telegram 专用代理，不是通用代理协议。
 
+## 仓库地址
+
+- 项目主页：<https://github.com/sixiangye/xray-dual-installer>
+- Git 地址：<https://github.com/sixiangye/xray-dual-installer.git>
+
+```sh
+git clone https://github.com/sixiangye/xray-dual-installer.git
+```
+
+下面所有 `raw.githubusercontent.com` 下载地址均指向该仓库的 `main` 分支。
+
 ## 综合脚本
 
 推荐直接使用综合脚本：
 
 ```sh
-wget -O /root/install.sh https://raw.githubusercontent.com/youko-nobody/xray-dual-installer/main/install.sh && chmod +x /root/install.sh && /root/install.sh
+wget -O /root/install.sh https://raw.githubusercontent.com/sixiangye/xray-dual-installer/main/install.sh && chmod +x /root/install.sh && /root/install.sh
 ```
 
 如果系统里没有 `wget`，也可以用：
 
 ```sh
-curl -L -o /root/install.sh https://raw.githubusercontent.com/youko-nobody/xray-dual-installer/main/install.sh && chmod +x /root/install.sh && /root/install.sh
+curl -L -o /root/install.sh https://raw.githubusercontent.com/sixiangye/xray-dual-installer/main/install.sh && chmod +x /root/install.sh && /root/install.sh
 ```
 
 综合脚本菜单包含：
@@ -78,49 +89,49 @@ curl -L -o /root/install.sh https://raw.githubusercontent.com/youko-nobody/xray-
 ### 1. VLESS + Reality 单节点
 
 ```sh
-wget -O /root/install-reality.sh https://raw.githubusercontent.com/youko-nobody/xray-dual-installer/main/install-reality.sh && chmod +x /root/install-reality.sh && /root/install-reality.sh
+wget -O /root/install-reality.sh https://raw.githubusercontent.com/sixiangye/xray-dual-installer/main/install-reality.sh && chmod +x /root/install-reality.sh && /root/install-reality.sh
 ```
 
 ### 2. VLESS + Reality + VLESS + WS
 
 ```sh
-wget -O /root/install-xray-dual-auto.sh https://raw.githubusercontent.com/youko-nobody/xray-dual-installer/main/install-xray-dual-auto.sh && chmod +x /root/install-xray-dual-auto.sh && /root/install-xray-dual-auto.sh
+wget -O /root/install-xray-dual-auto.sh https://raw.githubusercontent.com/sixiangye/xray-dual-installer/main/install-xray-dual-auto.sh && chmod +x /root/install-xray-dual-auto.sh && /root/install-xray-dual-auto.sh
 ```
 
 ### 3. Hysteria2 / HY2
 
 ```sh
-wget -O /root/install-hy2.sh https://raw.githubusercontent.com/youko-nobody/xray-dual-installer/main/install-hy2.sh && chmod +x /root/install-hy2.sh && /root/install-hy2.sh
+wget -O /root/install-hy2.sh https://raw.githubusercontent.com/sixiangye/xray-dual-installer/main/install-hy2.sh && chmod +x /root/install-hy2.sh && /root/install-hy2.sh
 ```
 
 ### 4. Snell v6
 
 ```sh
-wget -O /root/install-snell.sh https://raw.githubusercontent.com/youko-nobody/xray-dual-installer/main/install-snell.sh && chmod +x /root/install-snell.sh && /root/install-snell.sh
+wget -O /root/install-snell.sh https://raw.githubusercontent.com/sixiangye/xray-dual-installer/main/install-snell.sh && chmod +x /root/install-snell.sh && /root/install-snell.sh
 ```
 
 ### 5. SOCKS5
 
 ```sh
-wget -O /root/install-socks5.sh https://raw.githubusercontent.com/youko-nobody/xray-dual-installer/main/install-socks5.sh && chmod +x /root/install-socks5.sh && /root/install-socks5.sh
+wget -O /root/install-socks5.sh https://raw.githubusercontent.com/sixiangye/xray-dual-installer/main/install-socks5.sh && chmod +x /root/install-socks5.sh && /root/install-socks5.sh
 ```
 
 ### 6. MTProto
 
 ```sh
-wget -O /root/install-mtproto.sh https://raw.githubusercontent.com/youko-nobody/xray-dual-installer/main/install-mtproto.sh && chmod +x /root/install-mtproto.sh && /root/install-mtproto.sh
+wget -O /root/install-mtproto.sh https://raw.githubusercontent.com/sixiangye/xray-dual-installer/main/install-mtproto.sh && chmod +x /root/install-mtproto.sh && /root/install-mtproto.sh
 ```
 
 ### 7. AnyTLS
 
 ```sh
-wget -O /root/install-anytls.sh https://raw.githubusercontent.com/youko-nobody/xray-dual-installer/main/install-anytls.sh && chmod +x /root/install-anytls.sh && /root/install-anytls.sh
+wget -O /root/install-anytls.sh https://raw.githubusercontent.com/sixiangye/xray-dual-installer/main/install-anytls.sh && chmod +x /root/install-anytls.sh && /root/install-anytls.sh
 ```
 
 ### 8. Shadowsocks 2022 / SS2022
 
 ```sh
-wget -O /root/install-ss2022.sh https://raw.githubusercontent.com/youko-nobody/xray-dual-installer/main/install-ss2022.sh && chmod +x /root/install-ss2022.sh && /root/install-ss2022.sh
+wget -O /root/install-ss2022.sh https://raw.githubusercontent.com/sixiangye/xray-dual-installer/main/install-ss2022.sh && chmod +x /root/install-ss2022.sh && /root/install-ss2022.sh
 ```
 
 ## 协议说明
@@ -222,14 +233,14 @@ wget -O /root/install-ss2022.sh https://raw.githubusercontent.com/youko-nobody/x
 ### 单独卸载
 
 ```sh
-wget -O /root/uninstall-reality.sh https://raw.githubusercontent.com/youko-nobody/xray-dual-installer/main/uninstall-reality.sh && chmod +x /root/uninstall-reality.sh && /root/uninstall-reality.sh
-wget -O /root/uninstall-xray-dual.sh https://raw.githubusercontent.com/youko-nobody/xray-dual-installer/main/uninstall-xray-dual.sh && chmod +x /root/uninstall-xray-dual.sh && /root/uninstall-xray-dual.sh
-wget -O /root/uninstall-hy2.sh https://raw.githubusercontent.com/youko-nobody/xray-dual-installer/main/uninstall-hy2.sh && chmod +x /root/uninstall-hy2.sh && /root/uninstall-hy2.sh
-wget -O /root/uninstall-snell.sh https://raw.githubusercontent.com/youko-nobody/xray-dual-installer/main/uninstall-snell.sh && chmod +x /root/uninstall-snell.sh && /root/uninstall-snell.sh
-wget -O /root/uninstall-socks5.sh https://raw.githubusercontent.com/youko-nobody/xray-dual-installer/main/uninstall-socks5.sh && chmod +x /root/uninstall-socks5.sh && /root/uninstall-socks5.sh
-wget -O /root/uninstall-mtproto.sh https://raw.githubusercontent.com/youko-nobody/xray-dual-installer/main/uninstall-mtproto.sh && chmod +x /root/uninstall-mtproto.sh && /root/uninstall-mtproto.sh
-wget -O /root/uninstall-anytls.sh https://raw.githubusercontent.com/youko-nobody/xray-dual-installer/main/uninstall-anytls.sh && chmod +x /root/uninstall-anytls.sh && /root/uninstall-anytls.sh
-wget -O /root/uninstall-ss2022.sh https://raw.githubusercontent.com/youko-nobody/xray-dual-installer/main/uninstall-ss2022.sh && chmod +x /root/uninstall-ss2022.sh && /root/uninstall-ss2022.sh
+wget -O /root/uninstall-reality.sh https://raw.githubusercontent.com/sixiangye/xray-dual-installer/main/uninstall-reality.sh && chmod +x /root/uninstall-reality.sh && /root/uninstall-reality.sh
+wget -O /root/uninstall-xray-dual.sh https://raw.githubusercontent.com/sixiangye/xray-dual-installer/main/uninstall-xray-dual.sh && chmod +x /root/uninstall-xray-dual.sh && /root/uninstall-xray-dual.sh
+wget -O /root/uninstall-hy2.sh https://raw.githubusercontent.com/sixiangye/xray-dual-installer/main/uninstall-hy2.sh && chmod +x /root/uninstall-hy2.sh && /root/uninstall-hy2.sh
+wget -O /root/uninstall-snell.sh https://raw.githubusercontent.com/sixiangye/xray-dual-installer/main/uninstall-snell.sh && chmod +x /root/uninstall-snell.sh && /root/uninstall-snell.sh
+wget -O /root/uninstall-socks5.sh https://raw.githubusercontent.com/sixiangye/xray-dual-installer/main/uninstall-socks5.sh && chmod +x /root/uninstall-socks5.sh && /root/uninstall-socks5.sh
+wget -O /root/uninstall-mtproto.sh https://raw.githubusercontent.com/sixiangye/xray-dual-installer/main/uninstall-mtproto.sh && chmod +x /root/uninstall-mtproto.sh && /root/uninstall-mtproto.sh
+wget -O /root/uninstall-anytls.sh https://raw.githubusercontent.com/sixiangye/xray-dual-installer/main/uninstall-anytls.sh && chmod +x /root/uninstall-anytls.sh && /root/uninstall-anytls.sh
+wget -O /root/uninstall-ss2022.sh https://raw.githubusercontent.com/sixiangye/xray-dual-installer/main/uninstall-ss2022.sh && chmod +x /root/uninstall-ss2022.sh && /root/uninstall-ss2022.sh
 ```
 
 ## 默认配置
@@ -265,6 +276,8 @@ wget -O /root/uninstall-ss2022.sh https://raw.githubusercontent.com/youko-nobody
 | 端口 | `8666/TCP` |
 | 模式 | `default` |
 | PSK | 自动生成 |
+| 版本输出 | 节点信息与 Surge 片段按实际安装的主版本输出，常规架构为 `6` |
+| 架构说明 | `armv7l` 没有 v6 发布包，会自动改用 `v5.0.1` 并输出 `version=5` |
 
 ### SOCKS5
 
