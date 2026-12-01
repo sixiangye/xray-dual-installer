@@ -5,6 +5,7 @@ umask 077
 DEFAULT_PORT="8666"
 DEFAULT_MODE="default"
 SNELL_VERSION="v6.0.0rc2"
+SNELL_VERSION_ARM32="v5.0.1"
 CONFIG_DIR="/etc/snell"
 CONFIG_FILE="/etc/snell/snell-server.conf"
 CONFIG_NEW="${CONFIG_FILE}.new.$$"
@@ -92,11 +93,19 @@ detect_snell_zip() {
     x86_64|amd64) printf '%s' "snell-server-${SNELL_VERSION}-linux-amd64.zip" ;;
     i386|i686) printf '%s' "snell-server-${SNELL_VERSION}-linux-i386.zip" ;;
     aarch64|arm64) printf '%s' "snell-server-${SNELL_VERSION}-linux-aarch64.zip" ;;
-    armv7l) printf '%s' "snell-server-v5.0.1-linux-armv7l.zip" ;;
+    armv7l) printf '%s' "snell-server-${SNELL_VERSION_ARM32}-linux-armv7l.zip" ;;
     *)
       error "不支持的系统架构：$ARCH"
       exit 1
       ;;
+  esac
+}
+
+detect_snell_major() {
+  ARCH="$(uname -m)"
+  case "$ARCH" in
+    armv7l) printf '%s' "5" ;;
+    *) printf '%s' "6" ;;
   esac
 }
 
@@ -194,7 +203,7 @@ show_saved_node_info() {
     '
       /^===== .* =====$/ { print bold blue $0 reset; next }
       /^(公网 IP|端口|PSK|版本|模式|配置片段|配置文件|节点信息文件|查看节点信息|查看服务状态|查看监听端口)：/ { print cyan $0 reset; next }
-      /^Snell-v6 = snell, / { print yellow $0 reset; next }
+      /^Snell-v[0-9][0-9]* = snell, / { print yellow $0 reset; next }
       /^\[Proxy\]$/ { print bold green $0 reset; next }
       /^\/.*$/ { print green $0 reset; next }
       { print }
@@ -518,12 +527,12 @@ show_final_summary() {
   printf '%b%s%b\n' "$CYAN" "PSK：" "$RESET"
   printf '%b%s%b\n' "$GREEN" "$PSK" "$RESET"
   printf '%b%s%b\n' "$CYAN" "版本：" "$RESET"
-  printf '%b%s%b\n' "$GREEN" "6" "$RESET"
+  printf '%b%s%b\n' "$GREEN" "$SNELL_MAJOR" "$RESET"
   printf '%b%s%b\n' "$CYAN" "模式：" "$RESET"
   printf '%b%s%b\n' "$GREEN" "$MODE" "$RESET"
   echo
   printf '%b%s%b\n' "$BOLD$BLUE" "[Proxy]" "$RESET"
-  printf '%b%s%b\n' "$YELLOW" "Snell-v6 = snell, $PUBLIC_IP, $PORT, psk=$PSK, version=6, reuse=true, mode=$MODE" "$RESET"
+  printf '%b%s%b\n' "$YELLOW" "Snell-v${SNELL_MAJOR} = snell, $PUBLIC_IP, $PORT, psk=$PSK, version=${SNELL_MAJOR}, reuse=true, mode=$MODE" "$RESET"
   echo
   printf '%b%s%b\n' "$CYAN" "节点信息文件：" "$RESET"
   printf '%b%s%b\n' "$GREEN" "$NODE_INFO_FILE" "$RESET"
@@ -532,7 +541,7 @@ show_final_summary() {
 
 write_node_info() {
   cat >"$NODE_INFO_FILE" <<INFO
-===== Snell v6 节点信息 =====
+===== Snell v${SNELL_MAJOR} 节点信息 =====
 
 公网 IP：$PUBLIC_IP
 
@@ -540,13 +549,13 @@ write_node_info() {
 
 PSK：$PSK
 
-版本：6
+版本：$SNELL_MAJOR
 
 模式：$MODE
 
 配置片段：
 [Proxy]
-Snell-v6 = snell, $PUBLIC_IP, $PORT, psk=$PSK, version=6, reuse=true, mode=$MODE
+Snell-v${SNELL_MAJOR} = snell, $PUBLIC_IP, $PORT, psk=$PSK, version=${SNELL_MAJOR}, reuse=true, mode=$MODE
 
 说明：Snell 主要用于 Surge，其他常见代理客户端通常不支持。
 
@@ -591,6 +600,11 @@ if [ "${1:-}" != "install" ] && [ "${1:-}" != "--install" ]; then
 fi
 
 install_deps
+
+SNELL_MAJOR="$(detect_snell_major)"
+if [ "$SNELL_MAJOR" != "6" ]; then
+  warn "当前架构没有 Snell v6 发布包，将安装 v${SNELL_MAJOR}（节点信息与 Surge 片段会输出 version=${SNELL_MAJOR}）"
+fi
 
 PUBLIC_IP="$(detect_ip)"
 PORT="$(prompt_port)"
