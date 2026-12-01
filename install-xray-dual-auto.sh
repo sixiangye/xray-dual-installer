@@ -285,8 +285,14 @@ current_config_uses_port() {
 
 random_port() {
   while :; do
+    RANDOM_NUM=""
     if [ -r /dev/urandom ] && command -v od >/dev/null 2>&1; then
       RANDOM_NUM="$(od -An -N2 -tu2 /dev/urandom 2>/dev/null | tr -d ' ')"
+      case "$RANDOM_NUM" in
+        ''|*[!0-9]*) RANDOM_NUM="" ;;
+      esac
+    fi
+    if [ -n "$RANDOM_NUM" ]; then
       CANDIDATE="$((20000 + (RANDOM_NUM % 30000)))"
     else
       CANDIDATE="$(awk 'BEGIN{srand(); print int(20000 + rand() * 30000)}')"
@@ -605,8 +611,13 @@ touch /var/log/xray-access.log /var/log/xray-error.log
 REALITY_UUID="$(/usr/local/bin/xray uuid)"
 WS_UUID="$(/usr/local/bin/xray uuid)"
 KEYS="$(/usr/local/bin/xray x25519)"
-PRIVATE_KEY="$(echo "$KEYS" | awk -F': ' '/PrivateKey/ {print $2}')"
-PUBLIC_KEY="$(echo "$KEYS" | awk -F': ' '/Password \(PublicKey\)/ {print $2}')"
+PRIVATE_KEY="$(printf '%s\n' "$KEYS" | awk -F': *' 'tolower($1) ~ /^private[[:space:]]*key$/ {print $2; exit}')"
+PUBLIC_KEY="$(printf '%s\n' "$KEYS" | awk -F': *' 'tolower($1) ~ /^(password|public[[:space:]]*key)([[:space:]]*\(publickey\))?$/ {print $2; exit}')"
+if [ -z "$PRIVATE_KEY" ] || [ -z "$PUBLIC_KEY" ]; then
+  error "无法解析 Xray x25519 输出，请确认 Xray 版本是否支持该命令"
+  printf '%s\n' "$KEYS" >&2
+  exit 1
+fi
 SHORT_ID="$(openssl rand -hex 8)"
 
 rm -f "$CONFIG_NEW"
