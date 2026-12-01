@@ -1,7 +1,7 @@
 #!/bin/sh
 set -e
 
-BASE_URL="https://raw.githubusercontent.com/youko-nobody/xray-dual-installer/main"
+BASE_URL="https://raw.githubusercontent.com/sixiangye/xray-dual-installer/main"
 
 if [ -t 1 ]; then
   RED="$(printf '\033[31m')"
